@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a4a"/>
+      <stop offset="1" stop-color="#1d6fa5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- house -->
+  <g transform="translate(400 215)">
+    <path d="M-120 20 L0 -90 L120 20 L120 130 L-120 130 Z" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="-30" y="55" width="60" height="75" rx="6" fill="#ffb81c"/>
+    <circle cx="0" cy="-10" r="18" fill="#ffb81c"/>
+  </g>
+  <!-- connection waves: the local box -->
+  <g fill="none" stroke="#ffb81c" stroke-width="8" stroke-linecap="round" opacity="0.9">
+    <path d="M330 120 Q400 70 470 120"/>
+    <path d="M300 90 Q400 15 500 90" opacity="0.6"/>
+  </g>
+  <text x="400" y="435" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">Lifedomus</text>
+  <text x="400" y="487" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#cfe6f5">Gladys Assistant · local</text>
+</svg>

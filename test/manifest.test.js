@@ -7,7 +7,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { ACTIONS } from '../src/actions.js';
+import { SCENE_TRIGGER_KEYS } from '../src/hub.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -28,9 +29,6 @@ const allFields = [
   ].flatMap((item) => item.fields ?? []),
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
-
-// Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -58,12 +56,12 @@ function isAtLeast(version, required) {
 }
 
 test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
-  for (const action of manifest.actions ?? []) {
-    assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
+  const declared = keysOf(manifest.actions);
+  for (const key of declared) {
+    assert.equal(typeof ACTIONS[key], 'function', `manifest action "${key}" has no handler`);
+  }
+  for (const key of Object.keys(ACTIONS)) {
+    assert.ok(declared.includes(key), `handler "${key}" is not declared in actions`);
   }
 });
 
@@ -82,7 +80,7 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
-  assert.ok(declared.length > 0, 'the template demonstrates the capability fields');
+  assert.ok(declared.length > 0, 'the integration declares capability fields');
   assert.ok(
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
@@ -201,4 +199,34 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('every multi-language text of the manifest exists in en, fr, de and es', () => {
+  const LANGS = ['en', 'fr', 'de', 'es'];
+  const missing = [];
+  const walk = (value, path) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, i) => walk(item, `${path}[${i}]`));
+    } else if (value && typeof value === 'object') {
+      const keys = Object.keys(value);
+      if (keys.includes('en') && keys.every((k) => k.length === 2)) {
+        for (const lang of LANGS) {
+          if (!value[lang]) missing.push(`${path}.${lang}`);
+        }
+      } else {
+        for (const [k, v] of Object.entries(value)) walk(v, `${path}.${k}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
+});
+
+test('the integration is local only, and not limited to a country', () => {
+  assert.deepEqual(manifest.transports, ['local']);
+  assert.equal(manifest.countries, undefined);
+});
+
+test('the secret field is a secret, never a plain string', () => {
+  assert.equal(manifest.config_schema.find((f) => f.key === 'password').type, 'secret');
 });
