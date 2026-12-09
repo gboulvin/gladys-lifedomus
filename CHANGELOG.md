@@ -12,6 +12,19 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Lifedomus integration, created from the Gladys JavaScript template.
+- Local connection to the Lifedomus box (SOAP over HTTPS, certificate pinned by fingerprint), with the site, user and password of the box.
+- Discovery of lights, dimmers, RGB strips (on/off), shutters and other motors, temperature, humidity, brightness, CO₂ and pressure sensors, and motion, presence, opening, leak, smoke and carbon monoxide detectors; states polled at the chosen interval, commands sent at once.
+- Configuration buttons "Test the connection" and "List sites and users" (to find the site and user keys).
+- Scene triggers "Detector triggered" and "Box connection changed", scene actions "Refresh the Lifedomus devices", "Switch a Lifedomus light" and "Move a Lifedomus shutter".
+- Dashboard widget "Lifedomus box" (connection, device counts, refresh button).
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+
+### Removed
+
+- The demo devices, weather example (Open-Meteo) and demo scenes and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-lifedomus/commits/main

@@ -1,12 +1,12 @@
 # Lifedomus
 
-Box domotique française Lifedomus
+Control your Lifedomus (Delta Dore) home automation box locally from Gladys: lights, shutters, sensors and detectors.
 
 _Intégration Lifedomus pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-lifedomus/issues).
+> Status: first version. Local access only (the box on your network); the protocol comes from the community integration [hassio-lifedomus](https://github.com/svalsemey/hassio-lifedomus).
 
 ## Install
 
