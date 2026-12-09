@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Local connection to the Lifedomus box (SOAP over HTTPS, certificate pinned by fingerprint), with the site, user and password of the box.
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather example (Open-Meteo) and demo scenes and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-lifedomus/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-lifedomus/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-lifedomus/releases/tag/v1.1.0
